@@ -1,0 +1,63 @@
+import { Text, View } from "react-native";
+import { cn } from "@/lib/utils";
+import { ChevronRightIcon } from "@/components/ui/icons";
+import {
+  InputAddon,
+  type InputAddonChildren,
+  InputAddonIcon,
+  InputGroup,
+  type InputGroupProps,
+  useInputAddons,
+} from "@/components/ui/input";
+
+// Types
+export type ActionInputProps = Omit<InputGroupProps, "children"> & {
+  value?: string;
+  placeholder: string;
+  children?: InputAddonChildren;
+};
+
+// Components
+export const ActionInput = ({
+  value,
+  placeholder,
+  children,
+  className,
+  disabled,
+  invalid,
+  focused,
+  ...props
+}: ActionInputProps) => {
+  const { startAddons, endAddons, groupClassName } = useInputAddons(children);
+
+  return (
+    <InputGroup
+      accessibilityRole="button"
+      {...props}
+      className={cn(groupClassName, "pr-0", className)}
+      disabled={disabled}
+      focused={focused}
+      invalid={invalid}
+    >
+      {startAddons}
+
+      <View className="grow">
+        {value ? (
+          <Text className="text-foreground text-base">{value}</Text>
+        ) : (
+          <Text className="text-muted-foreground text-base">{placeholder}</Text>
+        )}
+      </View>
+
+      {endAddons.length ? (
+        endAddons
+      ) : (
+        <InputAddon align="inline-end">
+          <InputAddonIcon>
+            <ChevronRightIcon />
+          </InputAddonIcon>
+        </InputAddon>
+      )}
+    </InputGroup>
+  );
+};
